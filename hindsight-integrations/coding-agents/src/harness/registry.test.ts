@@ -34,9 +34,10 @@ describe("HARNESS_NAMES", () => {
         "workbuddy",
         "codebuddy",
         "amp",
+        "jcode",
       ])
     );
-    expect(HARNESS_NAMES).toHaveLength(24);
+    expect(HARNESS_NAMES).toHaveLength(25);
   });
 
   // Family guard: a new harness that lands without a Docker E2E setup is never driven through its
@@ -248,6 +249,7 @@ const COMPACTION_SIGNAL: Record<string, string> = {
   dsh: "none: no compaction event among the Cordis agent events",
   "prime-agent": "none: no hooks or extensions",
   amp: "none: the plugin events are session.start, tool.call/result and agent.start/end",
+  jcode: "none: no compaction event among its lifecycle hooks (docs/HOOKS.md)",
 };
 
 describe("every harness decides how a compaction reaches it (#6527)", () => {
